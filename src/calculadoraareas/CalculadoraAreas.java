@@ -9,6 +9,9 @@ import java.util.Scanner;
  */
 public class CalculadoraAreas {
 
+    public static double areaCirculo(double radio){
+        return Math.PI*radio*radio;
+    }
     public static void main(String[] args) {
         String menu = """
                       ======== CALCULADORA DE AREAS ========
@@ -25,11 +28,16 @@ public class CalculadoraAreas {
         System.out.print(menu);
         int opcion = leer.nextInt();
         while(opcion<1 || opcion>5){
-            System.out.println("\nPorfavor ingresar una opcion valida del menu");
+            System.out.println("\nPorfavor, ingresar una opcion valida del menu");
             System.out.print(menu);
             opcion = leer.nextInt();
         }
-        System.out.println("\nFuncionalidad en desarrollo.");
+        switch(opcion){
+            case 1: System.out.print("Ingresa el radio: ");
+                    double radio = leer.nextDouble();
+                    System.out.println("El area del circulo es "+areaCirculo(radio));
+        }
+        System.out.println("\nPrograma en desarrollo.");
     }
     
 }
