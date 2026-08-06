@@ -10,10 +10,13 @@ import java.util.Scanner;
 public class CalculadoraAreas {
 
     public static double areaCirculo(double radio){
-        return Math.PI*radio*radio;
+        return Math.PI * radio * radio;
     }
     public static double areaCuadrado(double lado){
-        return lado*lado;
+        return lado * lado;
+    }
+    public static double areaTriangulo(double base, double altura){
+        return base * altura / 2;
     }
     public static void main(String[] args) {
         String menu = """
@@ -35,13 +38,19 @@ public class CalculadoraAreas {
             opcion = leer.nextInt();
         }
         switch(opcion){
-            case 1: System.out.print("Ingresa el radio: ");
+            case 1: System.out.print("Ingresa la medida del radio: ");
                     double radio = leer.nextDouble();
                     System.out.printf("El area del circulo es: %.2f%n",areaCirculo(radio));
                     break;
-            case 2: System.out.print("Ingresa el lado: ");
+            case 2: System.out.print("Ingresa la medida del lado: ");
                     double lado = leer.nextDouble();
                     System.out.printf("El area del cuadrado es: %.2f%n",areaCuadrado(lado));
+                    break;
+            case 3: System.out.print("Ingrese la medida de la base: ");  
+                    double base = leer.nextDouble();
+                    System.out.print("Ingrese la medida de la altura: ");
+                    double altura = leer.nextDouble();
+                    System.out.printf("El area del triangulo es: %.2f%n",areaTriangulo(base, altura));
                     break;
         }
         System.out.println("\nPrograma en desarrollo.");
