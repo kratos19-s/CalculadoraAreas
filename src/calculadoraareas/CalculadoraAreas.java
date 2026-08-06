@@ -18,6 +18,9 @@ public class CalculadoraAreas {
     public static double areaTriangulo(double base, double altura){
         return base * altura / 2;
     }
+    public static double areaRectangulo(double base, double altura){
+        return base * altura;
+    }
     public static void main(String[] args) {
         String menu = """
                       ======== CALCULADORA DE AREAS ========
@@ -51,6 +54,12 @@ public class CalculadoraAreas {
                     System.out.print("Ingrese la medida de la altura: ");
                     double altura = leer.nextDouble();
                     System.out.printf("El area del triangulo es: %.2f%n",areaTriangulo(base, altura));
+                    break;
+            case 4: System.out.print("Ingrese la medida de la base: ");
+                    base = leer.nextDouble();
+                    System.out.print("Ingrese la medida de la altura: ");
+                    altura = leer.nextDouble();
+                    System.out.printf("El area del rectangulo es : %.2f%n",areaRectangulo(base, altura));
                     break;
         }
         System.out.println("\nPrograma en desarrollo.");
