@@ -12,6 +12,9 @@ public class CalculadoraAreas {
     public static double areaCirculo(double radio){
         return Math.PI*radio*radio;
     }
+    public static double areaCuadrado(double lado){
+        return lado*lado;
+    }
     public static void main(String[] args) {
         String menu = """
                       ======== CALCULADORA DE AREAS ========
@@ -22,8 +25,7 @@ public class CalculadoraAreas {
                       4. Rectangulo
                       5. Salir
                       
-                      Seleccione una opción: 
-                      """;
+                      Seleccione una opción:  """;
         Scanner leer = new Scanner (System.in);
         System.out.print(menu);
         int opcion = leer.nextInt();
@@ -35,7 +37,12 @@ public class CalculadoraAreas {
         switch(opcion){
             case 1: System.out.print("Ingresa el radio: ");
                     double radio = leer.nextDouble();
-                    System.out.println("El area del circulo es "+areaCirculo(radio));
+                    System.out.printf("El area del circulo es: %.2f%n",areaCirculo(radio));
+                    break;
+            case 2: System.out.print("Ingresa el lado: ");
+                    double lado = leer.nextDouble();
+                    System.out.printf("El area del cuadrado es: %.2f%n",areaCuadrado(lado));
+                    break;
         }
         System.out.println("\nPrograma en desarrollo.");
     }
