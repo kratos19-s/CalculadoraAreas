@@ -8,7 +8,7 @@ import java.util.Scanner;
  * @author kratos19-s
  */
 public class CalculadoraAreas {
-
+    public static Scanner scanner = new Scanner(System.in);
     public static double areaCirculo(double radio){
         return Math.PI * radio * radio;
     }
@@ -21,6 +21,10 @@ public class CalculadoraAreas {
     public static double areaRectangulo(double base, double altura){
         return base * altura;
     }
+    public static double leerMedida(String mensaje){
+        System.out.print(mensaje);
+        return scanner.nextDouble();
+    }
     public static void main(String[] args) {
         String menu = """
                       \n======== CALCULADORA DE AREAS ========
@@ -32,40 +36,43 @@ public class CalculadoraAreas {
                       5. Salir
                       
                       Seleccione una opción:  """;
-        Scanner leer = new Scanner (System.in);
         int opcion;
         do{
             System.out.print(menu);
-            opcion = leer.nextInt();
+            opcion = scanner.nextInt();
             while(opcion<1 || opcion>5){
                 System.out.println("\nPorfavor, ingresar una opcion valida del menu");
                 System.out.print(menu);
-                opcion = leer.nextInt();
+                opcion = scanner.nextInt();
             }
 
             switch(opcion){
-                case 1: System.out.print("Ingresa la medida del radio: ");
-                        double radio = leer.nextDouble();
-                        System.out.printf("El area del circulo es: %.2f%n",areaCirculo(radio));
-                        break;
-                case 2: System.out.print("Ingresa la medida del lado: ");
-                        double lado = leer.nextDouble();
-                        System.out.printf("El area del cuadrado es: %.2f%n",areaCuadrado(lado));
-                        break;
-                case 3: System.out.print("Ingrese la medida de la base: ");  
-                        double base = leer.nextDouble();
-                        System.out.print("Ingrese la medida de la altura: ");
-                        double altura = leer.nextDouble();
-                        System.out.printf("El area del triangulo es: %.2f%n",areaTriangulo(base, altura));
-                        break;
-                case 4: System.out.print("Ingrese la medida de la base: ");
-                        base = leer.nextDouble();
-                        System.out.print("Ingrese la medida de la altura: ");
-                        altura = leer.nextDouble();
-                        System.out.printf("El area del rectangulo es : %.2f%n",areaRectangulo(base, altura));
-                        break;
-                case 5: System.out.println("Salida exitosa.");
-                        break;
+                case 1: {
+                    double radio = leerMedida("Ingrese la medida del radio: ");
+                    System.out.printf("El area del circulo es: %.2f%n",areaCirculo(radio));
+                    break;
+                }
+                case 2: {
+                    double lado = leerMedida("Ingrese la medida del lado: ");
+                    System.out.printf("El area del cuadrado es: %.2f%n",areaCuadrado(lado));
+                    break;
+                }
+                case 3: {
+                    double base = leerMedida("Ingrese la medida de la base: ");
+                    double altura = leerMedida("Ingrese la medida de la altura: ");
+                    System.out.printf("El area del triangulo es: %.2f%n",areaTriangulo(base, altura));
+                    break;
+                }
+                case 4: {
+                    double base = leerMedida("Ingrese la medida de la base: ");
+                    double altura = leerMedida("Ingrese la medida de la altura: ");
+                    System.out.printf("El area del rectangulo es : %.2f%n",areaRectangulo(base, altura));
+                    break;
+                }
+                case 5: {
+                    System.out.println("Salida exitosa.");
+                    break;
+                }
             }
         }while(opcion != 5);
     }
