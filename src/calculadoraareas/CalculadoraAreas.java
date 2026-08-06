@@ -22,8 +22,15 @@ public class CalculadoraAreas {
         return base * altura;
     }
     public static double leerMedida(String mensaje){
-        System.out.print(mensaje);
-        return scanner.nextDouble();
+        double medida;
+        do{
+            System.out.print(mensaje);
+            medida = scanner.nextDouble();
+            if(medida<=0){
+                System.out.println("La medida debe ser positiva.");
+            }
+        }while(medida<=0);
+        return medida;
     }
     public static void main(String[] args) {
         String menu = """
