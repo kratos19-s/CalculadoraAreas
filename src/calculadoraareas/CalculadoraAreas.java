@@ -50,7 +50,7 @@ public class CalculadoraAreas {
                       5. Salir
                       6. Perimetros
                       
-                      Seleccione una opción:  """;
+                      Seleccione una figura:  """;
         int opcion;
         do{
             System.out.print(menu);
