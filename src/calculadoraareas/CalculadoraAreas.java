@@ -55,7 +55,7 @@ public class CalculadoraAreas {
         do{
             System.out.print(menu);
             opcion = scanner.nextInt();
-            while(opcion<1 || opcion>5){
+            while(opcion<1 || opcion>6){
                 System.out.println("\nPorfavor, ingresar una opcion valida del menu");
                 System.out.print(menu);
                 opcion = scanner.nextInt();
@@ -86,6 +86,10 @@ public class CalculadoraAreas {
                 }
                 case 5: {
                     System.out.println("Salida exitosa.");
+                    break;
+                }
+                case 6: {
+                    System.out.println("Modulo de perimetros en desarrollo.");
                     break;
                 }
             }
