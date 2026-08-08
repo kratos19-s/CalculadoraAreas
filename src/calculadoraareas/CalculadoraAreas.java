@@ -48,6 +48,7 @@ public class CalculadoraAreas {
                       3. Triangulo
                       4. Rectangulo
                       5. Salir
+                      6. Perimetros
                       
                       Seleccione una opción:  """;
         int opcion;
