@@ -1,6 +1,7 @@
 
 package calculadoraareas;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
@@ -22,13 +23,19 @@ public class CalculadoraAreas {
         return base * altura;
     }
     public static double leerMedida(String mensaje){
-        double medida;
+        double medida = -1;
         do{
-            System.out.print(mensaje);
-            medida = scanner.nextDouble();
-            if(medida<=0){
-                System.out.println("La medida debe ser positiva.");
+            try{
+                System.out.print(mensaje);
+                medida = scanner.nextDouble();
+                if(medida<=0){
+                    System.out.println("La medida debe ser positiva.");
+                }
+            }catch(InputMismatchException e){
+                System.out.println("Debe ingresar un numero.");
+                scanner.nextLine();
             }
+
         }while(medida<=0);
         return medida;
     }
