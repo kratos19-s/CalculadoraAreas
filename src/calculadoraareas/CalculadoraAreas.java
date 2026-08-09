@@ -49,8 +49,8 @@ public class CalculadoraAreas {
                       4. Rectangulo
                       5. Salir
                       6. Perimetros
-                      
-                      Seleccione una opción del menú:  """;
+                     
+                      Seleccione una opcion de la calculadora:""";
         int opcion;
         do{
             System.out.print(menu);
