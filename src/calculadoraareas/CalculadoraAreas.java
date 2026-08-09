@@ -10,18 +10,7 @@ import java.util.Scanner;
  */
 public class CalculadoraAreas {
     public static Scanner scanner = new Scanner(System.in);
-    public static double areaCirculo(double radio){
-        return Math.PI * radio * radio;
-    }
-    public static double areaCuadrado(double lado){
-        return lado * lado;
-    }
-    public static double areaTriangulo(double base, double altura){
-        return base * altura / 2;
-    }
-    public static double areaRectangulo(double base, double altura){
-        return base * altura;
-    }
+    
     public static double leerMedida(String mensaje){
         double medida = -1;
         do{
@@ -52,6 +41,7 @@ public class CalculadoraAreas {
                      
                       Seleccione una opcion de la calculadora:""";
         int opcion;
+        Figura figura;
         do{
             System.out.print(menu);
             opcion = scanner.nextInt();
@@ -64,24 +54,28 @@ public class CalculadoraAreas {
             switch(opcion){
                 case 1: {
                     double radio = leerMedida("Ingrese la medida del radio: ");
-                    System.out.printf("El area del circulo es: %.2f%n",areaCirculo(radio));
+                    figura = new Circulo(radio);
+                    System.out.printf("El area del circulo es: %.2f%n",figura.calcularArea());
                     break;
                 }
                 case 2: {
                     double lado = leerMedida("Ingrese la medida del lado: ");
-                    System.out.printf("El area del cuadrado es: %.2f%n",areaCuadrado(lado));
+                    figura = new Cuadrado(lado);
+                    System.out.printf("El area del cuadrado es: %.2f%n",figura.calcularArea());
                     break;
                 }
                 case 3: {
                     double base = leerMedida("Ingrese la medida de la base: ");
                     double altura = leerMedida("Ingrese la medida de la altura: ");
-                    System.out.printf("El area del triangulo es: %.2f%n",areaTriangulo(base, altura));
+                    figura = new Triangulo(base, altura);
+                    System.out.printf("El area del triangulo es: %.2f%n",figura.calcularArea());
                     break;
                 }
                 case 4: {
                     double base = leerMedida("Ingrese la medida de la base: ");
                     double altura = leerMedida("Ingrese la medida de la altura: ");
-                    System.out.printf("El area del rectangulo es : %.2f%n",areaRectangulo(base, altura));
+                    figura = new Rectangulo(base, altura);
+                    System.out.printf("El area del rectangulo es : %.2f%n",figura.calcularArea());
                     break;
                 }
                 case 5: {
