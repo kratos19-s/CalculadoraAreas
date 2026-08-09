@@ -85,7 +85,7 @@ public class CalculadoraAreas {
                     break;
                 }
                 case 5: {
-                    System.out.println("Salida exitosa.");
+                    System.out.println("Programa finalizado correctamente.");
                     break;
                 }
                 case 6: {
