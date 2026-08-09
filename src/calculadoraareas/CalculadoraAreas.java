@@ -41,7 +41,7 @@ public class CalculadoraAreas {
     }
     public static void main(String[] args) {
         String menu = """
-                      \n======== CALCULADORA DE AREAS ========
+                      \n======== CALCULADORA DE AREAS - Prueba Fetch ========
                       
                       1. Circulo
                       2. Cuadrado
